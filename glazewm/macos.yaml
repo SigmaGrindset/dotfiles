@@ -1,7 +1,9 @@
 general:
   # Commands to run when the WM has started. This is useful for running a
   # script or launching another application.
-  startup_commands: []
+  # GAT (auto-tiler) is installed by install.sh. It needs the full path, since
+  # GlazeWM doesn't have ~/.cargo/bin in its PATH; `sh` expands $HOME.
+  startup_commands: ['shell-exec sh -c $HOME/.cargo/bin/gat-gwm']
 
   # Commands to run just before the WM is shutdown.
   shutdown_commands: []
@@ -109,47 +111,50 @@ binding_modes:
 
 
 
+# `alt` is the Option key. These stay on ctrl+alt, since Option alone is
+# needed for them: v, q, w, e and f (type @ \ | € [ on the Croatian-PC
+# layout), space (Raycast) and left/right (jumps by word in text).
 keybindings:
   # Shift focus in a given direction.
   - commands: ['focus --direction left']
-    bindings: ['ctrl+alt+h', 'ctrl+alt+left']
+    bindings: ['alt+h', 'ctrl+alt+left']
   - commands: ['focus --direction right']
-    bindings: ['ctrl+alt+l', 'ctrl+alt+right']
+    bindings: ['alt+l', 'ctrl+alt+right']
   - commands: ['focus --direction up']
-    bindings: ['ctrl+alt+k']
+    bindings: ['alt+k']
   - commands: ['focus --direction down']
-    bindings: ['ctrl+alt+j']
+    bindings: ['alt+j']
 
   # Move focused window in a given direction.
   - commands: ['move --direction left']
-    bindings: ['ctrl+alt+shift+h']
+    bindings: ['alt+shift+h']
   - commands: ['move --direction right']
-    bindings: ['ctrl+alt+shift+l']
+    bindings: ['alt+shift+l']
   - commands: ['move --direction up']
-    bindings: ['ctrl+alt+shift+k']
+    bindings: ['alt+shift+k']
   - commands: ['move --direction down']
-    bindings: ['ctrl+alt+shift+j']
+    bindings: ['alt+shift+j']
 
   # Resize focused window by a percentage or pixel amount.
   - commands: ['resize --width -2%']
-    bindings: ['ctrl+alt+u']
+    bindings: ['alt+u']
   - commands: ['resize --width +2%']
-    bindings: ['ctrl+alt+p']
+    bindings: ['alt+p']
   - commands: ['resize --height +2%']
-    bindings: ['ctrl+alt+o']
+    bindings: ['alt+o']
   - commands: ['resize --height -2%']
-    bindings: ['ctrl+alt+i']
+    bindings: ['alt+i']
 
   # As an alternative to the resize keybindings above, resize mode enables
   # resizing via arrow keys or HJKL. The binding mode is defined above with
   # the name 'resize'.
   - commands: ['wm-enable-binding-mode --name resize']
-    bindings: ['ctrl+alt+r']
+    bindings: ['alt+r']
 
-  # Disables window management and all other keybindings until ctrl+alt+shift+p
+  # Disables window management and all other keybindings until alt+shift+p
   # is pressed again.
   - commands: ['wm-toggle-pause']
-    bindings: ['ctrl+alt+shift+p']
+    bindings: ['alt+shift+p']
 
   # Change tiling direction. This determines where new tiling windows will
   # be inserted.
@@ -162,11 +167,11 @@ keybindings:
 
   # Change the focused window to be floating.
   - commands: ['toggle-floating --centered']
-    bindings: ['ctrl+alt+shift+space']
+    bindings: ['alt+shift+space']
 
   # Change the focused window to be tiling.
   - commands: ['toggle-tiling']
-    bindings: ['ctrl+alt+t']
+    bindings: ['alt+t']
 
   # Change the focused window to be fullscreen.
   - commands: ['toggle-fullscreen']
@@ -174,58 +179,60 @@ keybindings:
 
   # Minimize focused window.
   - commands: ['toggle-minimized']
-    bindings: ['ctrl+alt+m']
+    bindings: ['alt+m']
 
   # Close focused window.
   - commands: ['close']
-    bindings: ['ctrl+alt+shift+q']
+    bindings: ['alt+shift+q']
 
   # Kill GlazeWM process safely.
   - commands: ['wm-exit']
-    bindings: ['ctrl+alt+shift+e']
+    bindings: ['alt+shift+e']
 
   # Re-evaluate configuration file.
   - commands: ['wm-reload-config']
-    bindings: ['ctrl+alt+shift+r']
+    bindings: ['alt+shift+r']
 
   # Redraw all windows.
   - commands: ['wm-redraw']
-    bindings: ['ctrl+alt+shift+w']
+    bindings: ['alt+shift+w']
 
-  # Open a new Ghostty window. `-n` starts a new instance each time; use
-  # `open -a Ghostty` to focus the running one instead.
-  - commands: ['shell-exec open -na Ghostty']
-    bindings: ['ctrl+alt+enter']
+  # Open a new window in the running Ghostty, or launch it if it's not
+  # running. Not `open -na Ghostty`: that starts a separate copy each time,
+  # and GlazeWM doesn't tile those. The script can't contain spaces, since
+  # GlazeWM splits arguments on them.
+  - commands: ['shell-exec osascript -l JavaScript -e (g=>g.running()?g.newWindow():g.activate())(Application("Ghostty"))']
+    bindings: ['alt+enter']
 
   # Focus the next/previous active workspace defined in `workspaces` config.
   - commands: ['focus --next-active-workspace']
     bindings: []
   - commands: ['focus --prev-active-workspace']
-    bindings: ['ctrl+alt+a']
+    bindings: ['alt+a']
 
   # Focus the workspace that last had focus.
   - commands: ['focus --recent-workspace']
-    bindings: ['ctrl+alt+d']
+    bindings: ['alt+d']
 
   # Change focus to a workspace defined in `workspaces` config.
   - commands: ['focus --workspace 1']
-    bindings: ['ctrl+alt+1']
+    bindings: ['alt+1']
   - commands: ['focus --workspace 2']
-    bindings: ['ctrl+alt+2']
+    bindings: ['alt+2']
   - commands: ['focus --workspace 3']
-    bindings: ['ctrl+alt+3']
+    bindings: ['alt+3']
   - commands: ['focus --workspace 4']
-    bindings: ['ctrl+alt+4']
+    bindings: ['alt+4']
   - commands: ['focus --workspace 5']
-    bindings: ['ctrl+alt+5']
+    bindings: ['alt+5']
   - commands: ['focus --workspace 6']
-    bindings: ['ctrl+alt+6']
+    bindings: ['alt+6']
   - commands: ['focus --workspace 7']
-    bindings: ['ctrl+alt+7']
+    bindings: ['alt+7']
   - commands: ['focus --workspace 8']
-    bindings: ['ctrl+alt+8']
+    bindings: ['alt+8']
   - commands: ['focus --workspace 9']
-    bindings: ['ctrl+alt+9']
+    bindings: ['alt+9']
   - commands: ['focus --workspace q']
     bindings: ['ctrl+alt+q']
   - commands: ['focus --workspace w']
@@ -236,30 +243,30 @@ keybindings:
   # Move the focused window's parent workspace to a monitor in a given
   # direction.
   - commands: ['move-workspace --direction left']
-    bindings: ['ctrl+alt+shift+a']
+    bindings: ['alt+shift+a']
   - commands: ['move-workspace --direction right']
-    bindings: ['ctrl+alt+shift+f']
+    bindings: ['alt+shift+f']
   - commands: ['move-workspace --direction up']
-    bindings: ['ctrl+alt+shift+d']
+    bindings: ['alt+shift+d']
   - commands: ['move-workspace --direction down']
-    bindings: ['ctrl+alt+shift+s']
+    bindings: ['alt+shift+s']
 
   # Move focused window to a workspace defined in `workspaces` config.
   - commands: ['move --workspace 1', 'focus --workspace 1']
-    bindings: ['ctrl+alt+shift+1']
+    bindings: ['alt+shift+1']
   - commands: ['move --workspace 2', 'focus --workspace 2']
-    bindings: ['ctrl+alt+shift+2']
+    bindings: ['alt+shift+2']
   - commands: ['move --workspace 3', 'focus --workspace 3']
-    bindings: ['ctrl+alt+shift+3']
+    bindings: ['alt+shift+3']
   - commands: ['move --workspace 4', 'focus --workspace 4']
-    bindings: ['ctrl+alt+shift+4']
+    bindings: ['alt+shift+4']
   - commands: ['move --workspace 5', 'focus --workspace 5']
-    bindings: ['ctrl+alt+shift+5']
+    bindings: ['alt+shift+5']
   - commands: ['move --workspace 6', 'focus --workspace 6']
-    bindings: ['ctrl+alt+shift+6']
+    bindings: ['alt+shift+6']
   - commands: ['move --workspace 7', 'focus --workspace 7']
-    bindings: ['ctrl+alt+shift+7']
+    bindings: ['alt+shift+7']
   - commands: ['move --workspace 8', 'focus --workspace 8']
-    bindings: ['ctrl+alt+shift+8']
+    bindings: ['alt+shift+8']
   - commands: ['move --workspace 9', 'focus --workspace 9']
-    bindings: ['ctrl+alt+shift+9']
+    bindings: ['alt+shift+9']

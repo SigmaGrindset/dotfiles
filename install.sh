@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Symlinks the configs in this repo to the paths the apps expect (macOS).
+# Also installs GAT, the auto-tiler GlazeWM starts, if it is missing (needs Rust).
 # Safe to rerun.
 #
 # Usage: ./install.sh
@@ -53,3 +54,23 @@ for link in "${links[@]}"; do
 
   echo "linked  $target -> $source"
 done
+
+# GAT: auto-tiler that glazewm/macos.yaml launches on startup, from this path.
+# To update an existing install, run the cargo command below by hand.
+gat="$HOME/.cargo/bin/gat-gwm"
+cargo="$(command -v cargo || true)"
+
+# rustup can be installed without being added to PATH.
+if [[ -z "$cargo" && -x "$HOME/.cargo/bin/cargo" ]]; then
+  cargo="$HOME/.cargo/bin/cargo"
+fi
+
+if [[ -x "$gat" ]]; then
+  echo "ok      $gat"
+elif [[ -n "$cargo" ]]; then
+  echo "install gat-gwm (compiles from source, can take a few minutes)"
+  PATH="$(dirname "$cargo"):$PATH" "$cargo" install --locked --root "$HOME/.cargo" \
+    --git https://github.com/SigmaGrindset/GAT-GWM.git
+else
+  echo "gat-gwm not installed: Rust is missing. Get it from https://rustup.rs, open a new terminal and rerun this script." >&2
+fi
