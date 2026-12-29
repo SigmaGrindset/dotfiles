@@ -11,17 +11,28 @@
     ]
   },
   "defaultRuntimeMode": "auto",
+  "projectSettingsOverrides": {
+    "da623a09-ec78-40c2-a585-c9cb7e3245ef": {},
+    "ce9fe347-e4ff-4733-b840-9595105f42b7": {}
+  },
   "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
+  "defaultTheme": "bigger-chat-text",
+  "defaultThemeSetAt": "2026-12-22T22:48:29.000Z",
   "providerInstances": {
     "claudeAgent": {
       "driver": "claudeAgent",
       "enabled": true,
+      "usageAccess": "allowed",
       "config": {
         "autoCompactWindow": "400000"
       }
+    },
+    "codex": {
+      "driver": "codex",
+      "usageAccess": "allowed"
     }
-  },
-  "defaultTheme": "bigger-chat-text",
-  "defaultThemeSetAt": "2026-12-22T22:48:29.000Z"
+  }
 }
