@@ -10,6 +10,8 @@ $ErrorActionPreference = 'Stop'
 # Add new configs here. Source is relative to this repo.
 $links = @(
     @{ Source = 'glazewm\windows.yaml'; Target = "$HOME\.glzr\glazewm\config.yaml" }
+    @{ Source = 't3code\settings.json'; Target = "$HOME\.t3\userdata\settings.json" }
+    @{ Source = 't3code\themes'; Target = "$HOME\.t3\userdata\themes" }  # whole folder: T3 rejects symlinked theme files
     # @{ Source = 'vscode\settings.json'; Target = "$env:APPDATA\Code\User\settings.json" }
 )
 

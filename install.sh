@@ -11,6 +11,8 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # Add new configs here, as "file in this repo|path the app expects".
 links=(
   "glazewm/macos.yaml|$HOME/.glzr/glazewm/config.yaml"
+  "t3code/settings.json|$HOME/.t3/userdata/settings.json"
+  "t3code/themes|$HOME/.t3/userdata/themes"  # whole folder: T3 rejects symlinked theme files
   # "vscode/settings.json|$HOME/Library/Application Support/Code/User/settings.json"
 )
 

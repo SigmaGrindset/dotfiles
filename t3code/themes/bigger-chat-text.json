@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Bigger chat text",
+  "appearance": "dark",
+  "colors": {
+    "canvas": "#000000",
+    "messageSurface": "#1e1e1e"
+  },
+  "variants": {
+    "light": {
+      "messageSurface": "#ebebed"
+    }
+  },
+  "css": "/* Claude's replies */\n[data-message-role=\"assistant\"] .chat-markdown { font-size: 15px !important; --font-size-code: 14px; }\n[data-message-role=\"assistant\"] .chat-markdown h1 { font-size: 21px !important; }\n[data-message-role=\"assistant\"] .chat-markdown h2 { font-size: 19px !important; }\n[data-message-role=\"assistant\"] .chat-markdown h3 { font-size: 17px !important; }\n[data-message-role=\"assistant\"] .chat-markdown :is(h4, h5, h6) { font-size: 15px !important; }\n[data-message-role=\"assistant\"] .chat-markdown table { font-size: 15px !important; }\n\n/* The box you type in */\n[data-chat-composer-form] { --font-size-prompt: 15px; }\n[data-chat-composer-form] .composer-tiptap { font-size: 15px !important; }\n\n/* Messages you sent */\n[data-message-role=\"user\"] .chat-markdown,\n[data-user-message-bubble] { font-size: 15px !important; --font-size-code: 14px; }\n"
+}
