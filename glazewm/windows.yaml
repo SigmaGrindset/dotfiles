@@ -134,11 +134,6 @@ workspaces:
   - name: '7'
   - name: '8'
   - name: '9'
-  - name: 'a'
-  - name: 'd'
-  - name: 'y'
-  - name: 'x'
-  - name: 'c'
   - name: 'q'
   - name: 'w'
   - name: 'e'
@@ -303,16 +298,6 @@ keybindings:
     bindings: ['alt+8']
   - commands: ['focus --workspace 9']
     bindings: ['alt+9']
-  - commands: ['focus --workspace a']
-    bindings: ['alt+a']
-  - commands: ['focus --workspace d']
-    bindings: ['alt+d']
-  - commands: ['focus --workspace x']
-    bindings: ['alt+x']
-  - commands: ['focus --workspace y']
-    bindings: ['alt+y']
-  - commands: ['focus --workspace c']
-    bindings: ['alt+c']
   - commands: ['focus --workspace q']
     bindings: ['alt+q']
   - commands: ['focus --workspace w']
