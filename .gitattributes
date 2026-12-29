@@ -1,0 +1,6 @@
+# Keep each file's line endings right for the OS that reads it.
+* text=auto
+*.ps1 text eol=crlf
+*.sh text eol=lf
+glazewm/windows.yaml text eol=crlf
+glazewm/macos.yaml text eol=lf
