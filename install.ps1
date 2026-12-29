@@ -1,5 +1,6 @@
 #Requires -Version 7.0
 # Symlinks the configs in this repo to the paths the apps expect (Windows).
+# Also installs GAT, the auto-tiler GlazeWM starts, if it is missing (needs Rust).
 # Safe to rerun. Creating symlinks without admin needs Developer Mode:
 #   Settings > System > For developers > Developer Mode
 #
@@ -54,4 +55,20 @@ foreach ($link in $links) {
     }
 
     Write-Host "linked  $target -> $source"
+}
+
+# GAT: auto-tiler that glazewm\windows.yaml launches on startup.
+# To update an existing install, run the cargo command below by hand.
+$gat = Get-Command gat-gwm -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+
+if ($gat) {
+    Write-Host "ok      $($gat.Source)"
+}
+elseif (Get-Command cargo -ErrorAction SilentlyContinue) {
+    Write-Host 'install gat-gwm (compiles from source, can take a few minutes)'
+    cargo install --git https://github.com/SigmaGrindset/GAT-GWM.git --features=no_console
+    if ($LASTEXITCODE -ne 0) { throw "Could not install gat-gwm: cargo exited with $LASTEXITCODE" }
+}
+else {
+    Write-Warning 'gat-gwm not installed: Rust is missing. Get it from https://rustup.rs, open a new terminal and rerun this script.'
 }
